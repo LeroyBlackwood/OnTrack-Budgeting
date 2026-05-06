@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="OnTrack_Budgeting.Views.BudgetViews.BudgetingAmtPopup"
+    CanBeDismissedByTappingOutsideOfPopup="False">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+
+    <Border StrokeThickness="1"
+            Padding="16"
+            StrokeShape="RoundRectangle 18"
+            BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E1E1E}"
+            WidthRequest="340">
+
+        <VerticalStackLayout Spacing="12">
+
+            <Label Text="{Binding Title}"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Category: " FontAttributes="Bold" />
+
+            <Border Style="{StaticResource BorderedEntryStyle}" BackgroundColor="White">
+                <Label Text="{Binding SelectedCategory.CategoryName}" FontSize="14" FontAttributes="Bold"
+                   TextColor="Black" Padding="5,5"/>
+            </Border>
+            
+            <Label Text="Budgeting Period: " FontAttributes="Bold" />
+
+            <Border Style="{StaticResource BorderedEntryStyle}" BackgroundColor="White">
+                <Picker ItemsSource="{Binding BudgetingPeriods}" SelectedItem="{Binding SelectedBudgetingPeriod, Mode=TwoWay}"
+                        ItemDisplayBinding="{Binding BudgetPeriod}" 
+                   TextColor="Black" FontAttributes="Bold" />
+            </Border>
+
+            <Label Text="Budgeted Amount: " FontAttributes="Bold" />
+
+            <Border Style="{StaticResource BorderedEntryStyle}" BackgroundColor="White">
+                <Entry Text="{Binding SelectedCategory.CategoryBudgetForPeriod}"
+                   Placeholder="e.g. 500" Keyboard="Numeric"
+                   ClearButtonVisibility="WhileEditing"
+                   TextColor="Black" FontAttributes="Bold"  ReturnType="Go"
+                    MaxLength="80" ReturnCommand="{Binding SaveCommand}"/>
+            </Border>
+
+
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,10,0,0">
+
+                <ImageButton Source="{Binding Cancel_}"
+                        Command="{Binding CancelCommand}"
+                        HeightRequest="50" WidthRequest="50"
+                             CornerRadius="30"
+                        Grid.Column="0" />
+
+                <ImageButton Source="{Binding Delbtn}" IsVisible="{Binding IsEditing}"
+                        Command="{Binding DeleteCommand}"
+                        HeightRequest="50" WidthRequest="50"
+                             CornerRadius="30"
+                        Grid.Column="1" />
+
+                <ImageButton Source="{Binding SaveImage}"
+                        Command="{Binding SaveCommand}"
+                        HeightRequest="50" WidthRequest="50"
+                             Padding="3"
+                             CornerRadius="10"
+                        Grid.Column="2" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>

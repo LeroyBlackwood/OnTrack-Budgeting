@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:OnTrack_Budgeting.ViewModels"
+             xmlns:model="clr-namespace:OnTrack_Budgeting.Models"
+             xmlns:addModel="clr-namespace:OnTrack_Budgeting.Models.AddressModel"
+             x:DataType="vm:RegistrationVM"
+             x:Class="OnTrack_Budgeting.Views.RegistrationForm"
+             BackgroundColor="#343434"
+             >
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+
+    <ScrollView>
+
+        <VerticalStackLayout Margin="5, 20">
+
+            <Label
+            Text="{Binding Title}"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                FontSize="30"
+                TextColor="White"/>
+
+
+            <Border StrokeShape="RoundRectangle 15" StrokeThickness="1" Stroke="Black" BackgroundColor="#575757">
+
+                <StackLayout  Margin="10, 10" HeightRequest="500">
+                    <StackLayout  Spacing="10" >
+
+
+                        <Border Style="{StaticResource BorderedEntryStyle}" HorizontalOptions="Start">
+                            <StackLayout>
+                                <ImageButton
+                                Source="{Binding ProfilePictureUrl}"
+                                Command="{Binding FilePickerCommand}"
+                                HeightRequest="100"
+                                WidthRequest="100"
+                                Aspect="AspectFill"
+                                BackgroundColor="Transparent"/>
+
+                                <Label
+                                Text="Profile Photo"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Center"/>
+                            </StackLayout>
+                        </Border>
+
+                        <ScrollView VerticalScrollBarVisibility="Default" HeightRequest="300" Margin="5,10">
+                            <VerticalStackLayout Spacing="5" Margin="5,10" >
+
+
+
+                                <Border Style="{StaticResource BorderedEntryStyle}" Grid.Column="1">
+                                    <Entry Placeholder="First Name" Text="{Binding FirstName}"
+                           TextColor="Black" ReturnType="Next"
+                           BackgroundColor="White"/>
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Entry Placeholder="Middle Name" Text="{Binding MiddleName}"
+                           TextColor="Black" ReturnType="Next"
+                           BackgroundColor="White"/>
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Entry Placeholder="Last Name" Text="{Binding LastName}"
+                           TextColor="Black" ReturnType="Next"
+                           BackgroundColor="White"/>
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Entry Placeholder="Age" Text="{Binding Age}" Keyboard="Numeric"
+                       TextColor="Black" ReturnType="Next"
+                       BackgroundColor="White"/>
+                                </Border>
+
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Entry Placeholder="Email" Text="{Binding Email}"
+                       TextColor="Black" ReturnType="Next"
+                       BackgroundColor="White"/>
+                                </Border>
+
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Entry Placeholder="Phone Number" Text="{Binding PhoneNumber}"
+                       TextColor="Black" Keyboard="Telephone" ReturnType="Next" MaxLength="12"
+                       BackgroundColor="White"/>
+                                </Border>
+
+
+
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Entry Placeholder="Street Address 1" Text="{Binding Street1}"
+                       TextColor="Black" ReturnType="Next"
+                       BackgroundColor="White"/>
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Entry Placeholder="Street Address 2" Text="{Binding Street2}"
+                       TextColor="Black" ReturnType="Next" 
+                       BackgroundColor="White"/>
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Entry Placeholder="City" Text="{Binding City}"
+                       TextColor="Black" ReturnType="Next"
+                       BackgroundColor="White"/>
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Picker Title="State" TitleColor="Black"
+                                    ItemsSource="{Binding States}"
+                ItemDisplayBinding="{Binding Name}"
+                SelectedItem="{Binding SelectedState}"
+                       TextColor="Black"
+                       BackgroundColor="White" />
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Picker Title="Country: " ItemsSource="{Binding Countries}"
+                                    TitleColor="Black"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedCountry}"
+                       TextColor="Black"
+                       BackgroundColor="White" />
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Grid ColumnDefinitions="*, 50" RowDefinitions="*" BackgroundColor="White">
+                                        <Entry Placeholder="Password" IsPassword="{Binding IsPassword}" Text="{Binding Password}"
+                                           TextColor="Black" ReturnType="Next"
+                                           BackgroundColor="White" 
+                                           Grid.Column="0"
+                                           Grid.Row="0"/>
+                                        <ImageButton Source="{Binding ShowPasswordImage}" Command="{Binding ShowPasswordCommand}"
+                                                 HeightRequest="50" WidthRequest="50"
+                                                 Grid.Column="1"
+                                                 Grid.Row="0"
+                                                 Padding="5"
+                                                 />
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}">
+                                    <Grid ColumnDefinitions="*, 50" RowDefinitions="*" BackgroundColor="White">
+                                        <Entry Placeholder="Confirm Password" IsPassword="{Binding IsConfirmPassword}" Text="{Binding ConfirmPassword}"
+                                           TextColor="Black" ReturnType="Go"
+                                           Completed="OnEntryCompleted"
+                                           BackgroundColor="White" 
+                                           Grid.Column="0"
+                                           Grid.Row="0"/>
+                                        <ImageButton Source="{Binding ShowConfirmPasswordImage}" Command="{Binding ShowConfirmPasswordCommand}"
+                                                 HeightRequest="50" WidthRequest="50"
+                                                 Grid.Column="1"
+                                                 Grid.Row="0"
+                                                 Padding="5"
+                                                 />
+                                    </Grid>
+                                </Border>
+
+                            </VerticalStackLayout>
+                        </ScrollView>
+
+                    </StackLayout>
+
+                </StackLayout>
+            </Border>
+
+            <Grid HorizontalOptions="Fill" Margin="0,20,0,0" ColumnDefinitions="*,*" ColumnSpacing="30">
+
+                <Button Text="Cancel" Command="{Binding GoToLoginCommand}"
+                       TextColor="White" FontAttributes="Bold"
+                       BackgroundColor="Red" Grid.Column="0" />
+                
+                
+                <Button Text="Register" Command="{Binding SaveCommand}"
+                       TextColor="White" FontAttributes="Bold"
+                       BackgroundColor="Blue" Grid.Column="1" />
+
+            </Grid>
+
+                        <ActivityIndicator 
+                         Color="White" 
+                     WidthRequest="100"
+                 IsRunning="{Binding IsBusy}"
+                 IsVisible="{Binding IsBusy}"
+                 VerticalOptions="Center"
+                 HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

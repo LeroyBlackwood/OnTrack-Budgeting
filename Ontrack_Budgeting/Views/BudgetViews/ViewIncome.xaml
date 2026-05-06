@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="OnTrack_Budgeting.Views.IncomeViews.ViewIncome"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:OnTrack_Budgeting.ViewModels.BudgetVMs"
+    xmlns:model="clr-namespace:OnTrack_Budgeting.Models.BudgetModel"
+    xmlns:model1="clr-namespace:OnTrack_Budgeting.Helper"
+    x:DataType="vm:ViewIncomeVM"
+    x:Name="IncomePage"
+    BackgroundColor="#800080">
+    <!-- <- page name so we can reference its BindingContext -->
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+    <ScrollView>
+    <VerticalStackLayout >
+        
+        <Label Text="{Binding Title}"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               FontAttributes="Bold"
+                FontSize="24"
+               />
+
+        <Grid  ColumnDefinitions="*">
+        <ImageButton Source="{Binding AddBtn}" IsVisible="{Binding IsDisplaying}"
+                         Command="{Binding AddIncomeCommand}"
+                         HorizontalOptions="Start" Margin="20,20"
+                         WidthRequest="50" HeightRequest="50" CornerRadius="15"
+                         BackgroundColor="White"/>
+
+            <ImageButton Source="{Binding MBudget}" IsVisible="{Binding IsDisplaying}"
+                         Command="{Binding ManageLoanCommand}"
+                         HorizontalOptions="End" Margin="20,20"
+                         WidthRequest="50" HeightRequest="50" CornerRadius="35"
+                         BackgroundColor="White"/>
+        </Grid>
+
+        <ScrollView>
+
+            <VerticalStackLayout Margin="10,0"
+                         VerticalOptions="Center">
+
+                <!-- Income List -->
+                <StackLayout
+            Orientation="Vertical"
+            HorizontalOptions="Center"
+            Margin="20,10"
+            IsVisible="{Binding IsDisplaying}"
+            VerticalOptions="Center"
+            >
+
+
+                    <!-- name the CollectionView so we can reference its BindingContext if preferred -->
+                    <CollectionView ItemsSource="{Binding IncomeInfos}"
+                            x:Name="IncomesCollection"
+                            VerticalScrollBarVisibility="Default"
+                            MaximumHeightRequest="500">
+
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="model1:IncomeDto">
+                                <Border Style="{StaticResource BorderedEntryStyle}"
+                                HorizontalOptions="Fill"
+                                BackgroundColor="#f0f0f0">
+
+                                    <Grid ColumnDefinitions="*, Auto"
+                                      RowDefinitions="*, *, *, *"
+                                      Padding="12, 4"
+                                      BackgroundColor="#f0f0f0">
+
+                                        <Label Text="{Binding IncomeSourceName}"
+                                           FontAttributes="Bold"
+                                           TextColor="Black"
+                                           FontSize="18"
+                                           Grid.Row="0" Grid.Column="0"/>
+
+                                        <Label Text="{Binding IncomeAmount, StringFormat='${0:N2}'}"
+                                           FontSize="14"
+                                           TextColor="Black"
+                                           FontAttributes="Bold"
+                                           Grid.Row="1" Grid.Column="0"/>
+
+                                        <Label Text="{Binding IncomeDate, StringFormat='Received on {0:MMMM dd, yyyy}'}"
+                                           FontSize="12"
+                                           TextColor="Black"
+                                           FontAttributes="Italic"
+                                           Grid.Row="2" Grid.Column="0"/>
+
+                                        <Label Text="{Binding IncomePeriod,StringFormat='Period: {0}'}"
+                                                   FontSize="12" 
+                                                   TextColor="Black"
+                                                   FontAttributes="Italic,Bold"
+                                                   Grid.Row="3" Grid.Column="0"/>
+
+                                        <!-- buttons: source+command from PAGE VM, parameter is the Income item -->
+                                        <HorizontalStackLayout Grid.Column="1"
+                                       Grid.RowSpan="4"
+                                       Spacing="6"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Center">
+
+                                            <ImageButton
+                                            Source="{Binding Source={x:Reference IncomePage}, Path=BindingContext.EditBtn}"
+                                            Command="{Binding Source={x:Reference IncomePage}, Path=BindingContext.EditIncomeCommand}"
+                                            CommandParameter="{Binding .}"
+                                            WidthRequest="36"
+                                            HeightRequest="36"
+                                            CornerRadius="40"
+                                            BackgroundColor="Transparent"/>
+
+                                            <ImageButton
+                                            Source="{Binding Source={x:Reference IncomePage}, Path=BindingContext.DelBtn}"
+                                            Command="{Binding Source={x:Reference IncomePage}, Path=BindingContext.DeleteIncomeCommand}"
+                                            CommandParameter="{Binding .}"
+                                            WidthRequest="36"
+                                            HeightRequest="36"
+                                            BackgroundColor="Transparent"/>
+                                        </HorizontalStackLayout>
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+
+
+                <!-- Form grid  -->
+                <Grid IsVisible="{Binding IsForm}"
+              ColumnDefinitions="*" RowDefinitions="Auto, Auto, Auto" 
+              BackgroundColor="Gray" Margin="0,100,0,0">
+
+                    <!--row 0 View Income Button and Create income Title-->
+                    <Grid 
+                BackgroundColor="Black"
+                Grid.Column="0" Grid.Row="0"
+                Padding="5"
+                    ColumnSpacing="10"
+                    ColumnDefinitions="Auto, *"
+                >
+
+                        <!--Back Button-->
+                        <ImageButton Source="{Binding ViewdetailsImage}"
+                         Command="{Binding ViewIncomeCommand}"
+                         WidthRequest="50" Grid.Column="0"
+                         HeightRequest="50"
+                         CornerRadius="5"
+                         BackgroundColor="White" />
+
+                        <StackLayout Grid.Column="1" HorizontalOptions="Fill" BackgroundColor="blue" >
+                            <Label Text="Creating Income" VerticalTextAlignment="Center" 
+                           FontSize="16" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" Padding="10"
+                               TextColor="White"/>
+                        </StackLayout>
+                    </Grid>
+
+                    <!--Create income form-->
+
+                    <Grid IsVisible="{Binding IsForm}" RowSpacing="10"
+                      ColumnDefinitions="*" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto"
+                      BackgroundColor="LightGray"  Margin="5"  
+                          Grid.Column="0" Grid.Row="2">
+
+                        <!--Row 1 Date -->
+                        <Grid ColumnSpacing="3"
+                              RowSpacing="10"
+                              ColumnDefinitions="100, *"
+                              Grid.Column="0"
+                              Grid.Row="1"
+                              Padding="10, 0">
+
+                            <Label Text="Received Date:" Grid.Column="0" VerticalTextAlignment="Center" 
+                       FontAttributes="Bold"  HorizontalTextAlignment="Center"/>
+
+                            <Border Style="{StaticResource BorderedEntryStyle}" 
+                        Grid.Column="1" HorizontalOptions="Start"
+                        BackgroundColor="White">
+                                <DatePicker Date="{Binding GetIncomeDate, Mode=TwoWay}"
+                            Format="MMM dd, yyyy" MinimumWidthRequest="140"
+                            TextColor="Black" BackgroundColor="White" FontAttributes="Bold"
+/>
+                            </Border>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" Grid.Column="0" Grid.Row="2">
+                            <Label Text="Budgeting Period:" VerticalOptions="Center"
+                           HorizontalOptions="Center" FontAttributes="Bold"
+                           FontSize="14"
+                          />
+                            <Border Style="{StaticResource BorderedEntryStyle}"  
+                         BackgroundColor="White"
+                            Grid.Column="1"
+                            Margin="10, 0"
+                        >
+                                <Picker
+                                ItemsSource="{Binding BudgetingPeriods}"
+                                SelectedItem="{Binding SelectedBudgetingPeriod , Mode=TwoWay}" TextColor="Black" FontAttributes="Bold"
+                                ItemDisplayBinding="{Binding BudgetPeriod, x:DataType=model1:PeriodDto}"/>
+                            </Border>
+
+                        </Grid>
+                        <!--Row 3 Income Source-->
+
+                        <Grid
+                            ColumnSpacing="3"
+                               RowSpacing="10"
+                               ColumnDefinitions="100, *"
+                               Padding="10, 0" Grid.Column="0" Grid.Row="3">
+                            <Label Text="Income Source:" Grid.Column="0" VerticalTextAlignment="Center" 
+                           FontAttributes="Bold"  HorizontalTextAlignment="Center"/>
+
+                            <Border Style="{StaticResource BorderedEntryStyle}"  
+                                    Grid.Column="1" HorizontalOptions="Fill"
+                                    BackgroundColor="White">
+                                <Picker ItemsSource="{Binding IncomeSources}"
+                                    SelectedItem="{Binding SelectedIncomeSource, Mode=TwoWay}"
+                                    ItemDisplayBinding="{Binding IncomeSourceName, x:DataType=model1:IncomeSourceDto}"
+                                    TextColor="Black"
+                                    FontAttributes="Bold" />
+
+                            </Border>
+                        </Grid>
+
+                        <!--Row 3 Income Source Manager-->
+                        <Border Style="{StaticResource BorderedEntryStyle}"  
+                         BackgroundColor="White"
+                            Grid.Column="0"
+                            Grid.Row="4"
+                            Grid.ColumnSpan="3"
+                            Margin="10, 0"
+
+                        >
+                            <Grid ColumnSpacing="10"
+                          RowSpacing="10" 
+                              RowDefinitions="*,*"
+                          ColumnDefinitions="*, *, *">
+
+                                <Label Text="Income Source Manager" FontAttributes="Bold" Grid.Row="0"
+                                   Grid.Column="0" Grid.ColumnSpan="3" FontSize="16" 
+                                   HorizontalTextAlignment="Center" Padding="10"
+                                   VerticalTextAlignment="Center" BackgroundColor="Blue"
+                                   TextColor="White"/>
+
+                                <ImageButton Source="{Binding AddBtn}" WidthRequest="30" HeightRequest="30" 
+                                     BackgroundColor="White" Grid.Row="1"
+                                     Grid.Column="0" CornerRadius="30"
+                                     Command="{Binding AddNewIncomeSourceCommand}" Margin="0,0,10,10"/>
+
+                                <ImageButton Source="{Binding EditBtn}" WidthRequest="30" HeightRequest="30" 
+                                         BackgroundColor="Black" Grid.Row="1" Grid.Column="1" CornerRadius="30"
+                                         Command="{Binding EditIncomeSourceCommand}" Margin="0,0,10,10"/>
+
+                                <ImageButton Source="{Binding DelBtn}" WidthRequest="30" HeightRequest="30" 
+                                         BackgroundColor="Black" Grid.Row="1" Grid.Column="2" CornerRadius="30"
+                                         Command="{Binding DeleteincomeSourceCommand}" Margin="0,0,10,10"/>
+                            </Grid>
+                        </Border>
+                        <!--Row 4 Income Amount-->
+                        <Grid ColumnSpacing="10" RowSpacing="10" ColumnDefinitions="Auto, *"
+                              Grid.Column="0" Grid.Row="5" Padding="10,0" 
+>
+                            <Label Text="Amount:" FontAttributes="Bold" Grid.Column="0" 
+                       HorizontalTextAlignment="Start"  VerticalTextAlignment="Center" />
+
+                            <Border Style="{StaticResource BorderedEntryStyle}"  
+                         BackgroundColor="White" Grid.Column="1"
+                        >
+                                <Entry Text="{Binding GetAmount}" ReturnType="Go"
+                       Grid.Column="1" Keyboard="Numeric" Completed="OnEntryCompleted" 
+                       TextColor="Black" FontAttributes="Bold"/>
+                            </Border>
+                        </Grid>
+
+                        <!--Row 5 Save Button-->
+                        <ImageButton Source="{Binding SaveImage}"
+                         Command="{Binding SaveIncomeCommand}"
+                         Margin="20"
+                         WidthRequest="50" HeightRequest="50"
+                         Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="3"
+                         CornerRadius="10" 
+                         BackgroundColor="White"
+                         HorizontalOptions="Center" />
+                    </Grid>
+
+
+                </Grid>
+
+                <HorizontalStackLayout>
+                    <ActivityIndicator 
+                            Grid.Row="1" Color="White" 
+                         WidthRequest="100"
+                     IsRunning="{Binding IsBusy}"
+                     IsVisible="{Binding IsBusy}"
+                     VerticalOptions="Center"
+                     HorizontalOptions="Center" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

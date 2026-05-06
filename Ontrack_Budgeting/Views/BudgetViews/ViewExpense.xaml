@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:OnTrack_Budgeting.ViewModels.BudgetVMs"
+             x:DataType="vm:ViewExpenseVM"
+             xmlns:model="clr-namespace:OnTrack_Budgeting.Models.BudgetModel.ExpensesModel"
+             x:Class="OnTrack_Budgeting.Views.BudgetViews.ViewExpense"
+                 x:Name="ExpensePage"
+                BackgroundColor="#800080">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+    <ScrollView>
+        <VerticalStackLayout >
+
+            <Label Text="{Binding Title}"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               FontAttributes="Bold"
+                FontSize="24"
+               />
+
+            <Grid  ColumnDefinitions="*">
+                <ImageButton Source="{Binding AddBtn}" IsVisible="{Binding IsDisplaying}"
+                         Command="{Binding AddExpenseCommand}" CommandParameter="{Binding .}"
+                         HorizontalOptions="Start" Margin="20,20"
+                         WidthRequest="50" HeightRequest="50" CornerRadius="15"
+                         BackgroundColor="White"/>
+
+                <ImageButton Source="{Binding MBudget}" IsVisible="{Binding IsDisplaying}"
+                         Command="{Binding ManageBudgetCommand}"
+                         HorizontalOptions="End" Margin="20,20"
+                         WidthRequest="50" HeightRequest="50" CornerRadius="35"
+                         BackgroundColor="White"/>
+            </Grid>
+
+            <VerticalStackLayout Margin="10,0"
+                         VerticalOptions="Center">
+
+                <!-- Expense List -->
+                <StackLayout
+            Orientation="Vertical"
+            HorizontalOptions="Center"
+            Margin="20,10"
+            IsVisible="{Binding IsDisplaying}"
+            VerticalOptions="Center"
+            >
+
+
+                    <!-- name the CollectionView so we can reference its BindingContext if preferred -->
+                    <CollectionView ItemsSource="{Binding Expenses}" 
+                            x:Name="IncomesCollection"
+                            VerticalScrollBarVisibility="Always"
+                            MaximumHeightRequest="500" 
+                            >
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="model:Expense">
+                                <Border Style="{StaticResource BorderedEntryStyle}"
+                HorizontalOptions="Fill"
+                BackgroundColor="#f0f0f0">
+
+                                    <Grid ColumnDefinitions="*, *"
+                  RowDefinitions="*, *, *"
+                  Padding="12, 4"
+                  BackgroundColor="#f0f0f0">
+
+                                        <Label Text="{Binding Amount, StringFormat='${0:N2}'}"
+                       FontSize="18"
+                       TextColor="Black"
+                       FontAttributes="Bold"
+                       Grid.Row="0" Grid.Column="0"/>
+
+                                        <Label Text="{Binding ExpenseDate, StringFormat='Received on {0:MMMM dd, yyyy}'}"
+                       FontSize="12"
+                       TextColor="Black"
+                       FontAttributes="Italic"
+                       Grid.Row="1" Grid.Column="0"/>
+                                        <Label Text="{Binding ExpenseNote}"
+                                            FontAttributes="Bold"
+                                            TextColor="Black"
+                                            FontSize="16"
+                                            Grid.Row="2" Grid.Column="0"/>
+
+                                        <!-- buttons: source+command from PAGE VM, parameter is the Income item -->
+                                        <HorizontalStackLayout Grid.Column="1"
+                                       Grid.RowSpan="3"
+                                       Spacing="6"
+                                       HorizontalOptions="End"
+                                       Margin="30,0"
+                                       VerticalOptions="Center">
+
+                                            <ImageButton
+                                            Source="{Binding Source={x:Reference ExpensePage}, Path=BindingContext.Editbtn}"
+                                            Command="{Binding Source={x:Reference ExpensePage}, Path=BindingContext.EditExpenseCommand}"
+                                            CommandParameter="{Binding .}"
+                                            WidthRequest="36"
+                                            HeightRequest="36"
+                                            CornerRadius="40"
+                                            BackgroundColor="Transparent"/>
+
+                                            <ImageButton
+                                            Source="{Binding Source={x:Reference ExpensePage}, Path=BindingContext.Delbtn}"
+                                            Command="{Binding Source={x:Reference ExpensePage}, Path=BindingContext.DeleteExpenseCommand}"
+                                            CommandParameter="{Binding .}"
+                                            WidthRequest="36"
+                                            HeightRequest="36"
+                                            BackgroundColor="Transparent"/>
+                                        </HorizontalStackLayout>
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+
+
+                <!-- Form grid unchanged -->
+                <Grid IsVisible="{Binding IsForm}"
+              ColumnDefinitions="*" RowDefinitions="Auto, Auto" 
+              BackgroundColor="Gray" Margin="0,100,0,0">
+
+                    <!--row 0 View Income Button and Create income Title-->
+                    <Grid 
+                BackgroundColor="Black"
+                Grid.Column="0" Grid.Row="0"
+                Padding="5"
+                    ColumnSpacing="10"
+                    ColumnDefinitions="Auto, *"
+                >
+
+                        <!--Back Button-->
+                        <ImageButton Source="{Binding ViewdetailsImage}"
+                         Command="{Binding ViewExpenseCommand}"
+                         WidthRequest="50" Grid.Column="0"
+                         HeightRequest="50"
+                         CornerRadius="5"
+                         BackgroundColor="White" />
+
+                        <StackLayout Grid.Column="1" HorizontalOptions="Fill" BackgroundColor="blue" >
+                            <Label Text="{Binding ManageExpense}" VerticalTextAlignment="Center" 
+                           FontSize="16" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" Padding="10"
+                               TextColor="White"/>
+                        </StackLayout>
+                    </Grid>
+
+                    <!--row 1 Create income form-->
+
+                    <Grid IsVisible="{Binding IsForm}" RowDefinitions="Auto,*"
+                      BackgroundColor="LightGray"  Margin="5"  
+                          Grid.Column="0" Grid.Row="1">
+
+                        <!--Row 3 Expense Amount-->
+                        <Grid ColumnSpacing="10" RowSpacing="10" Grid.Row="0" Margin="0, 20,0, 0"
+                              Grid.Column="0" Padding="10,0" RowDefinitions="*,*,*,*,*, *" >
+                            <!--Expense Date-->
+                            <Grid  Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*"
+                               >
+                                <Label Text="Expense Date:" Grid.Column="0" VerticalTextAlignment="Center"
+                                   FontAttributes="Bold"  HorizontalTextAlignment="Center"/>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}" Margin="40,0,10,0"
+                                    Grid.Column="1" BackgroundColor="White" HorizontalOptions="Start">
+                                    <DatePicker Date="{Binding GetExpenseDate}" Format="MMM dd, yyyy" 
+                                            TextColor="Black" BackgroundColor="White" FontAttributes="Bold"/>
+                                </Border>
+                            </Grid>
+                            <!--Period -->
+                            <Grid Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*">
+                                <Label Text="Budgeting Period:" FontAttributes="Bold" Grid.Column="0"
+                                   HorizontalTextAlignment="Start"  VerticalTextAlignment="Center"/>
+                                <Border Style="{StaticResource BorderedEntryStyle}" BackgroundColor="White" Grid.Column="1" HeightRequest="25" Margin="30,0,10,0">
+                                    <Label Text="{Binding Period}" FontAttributes="Bold" TextColor="Black"
+                                   HorizontalTextAlignment="Center"  VerticalTextAlignment="Center" />
+                                </Border>
+                            </Grid>
+                            <!--Category Name-->
+                            <Grid Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*">
+                                <Label Text="Category Name:" FontAttributes="Bold" Grid.Column="0"
+                                   HorizontalTextAlignment="Start"  VerticalTextAlignment="Center"/>
+                                <Border Style="{StaticResource BorderedEntryStyle}" BackgroundColor="White" Grid.Column="1" HeightRequest="25" Margin="30,0,10,0">
+                                    <Label Text="{Binding SelectedCategory.CategoryName}" FontAttributes="Bold" TextColor="Black"
+                                   HorizontalTextAlignment="Center"  VerticalTextAlignment="Center" />
+                                </Border>
+                            </Grid>
+                            <!--Budgeted Amount -->
+                            <Grid Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2" ColumnDefinitions="Auto, *" >
+
+                                <Label Text="Budgeted Amount:" FontAttributes="Bold" Grid.Column="0"
+                                  HorizontalTextAlignment="Start"  VerticalTextAlignment="Center"/>
+                                <Border Style="{StaticResource BorderedEntryStyle}" BackgroundColor="White" Grid.Column="1" HeightRequest="25" Margin="10,0">
+                                    <Label Text="{Binding SelectedCategory.CategoryBudgetForPeriod}" FontAttributes="Bold" TextColor="Black"
+                                   HorizontalTextAlignment="Center"  VerticalTextAlignment="Center" Grid.Column="1"/>
+                                </Border>
+                            </Grid>
+                            <!--Expense Amount-->
+                            <Grid Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="2" ColumnDefinitions="Auto, *">
+                                <Label Text="Expense Amount:" FontAttributes="Bold" Grid.Column="0" Margin="10,0"
+                                   HorizontalTextAlignment="Start"  VerticalTextAlignment="Center"/>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}" BackgroundColor="White" Grid.Column="1"
+                                    Margin="3,0,10,0">
+                                    <Entry Text="{Binding GetExpenseAmount}" Keyboard="Numeric" FontSize="16" ReturnType="Next"
+                                       TextColor="Black" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                            <!--Expense Notes-->
+                            <Grid Grid.Row="5" Padding="10,0" ColumnDefinitions="Auto, *">
+                                <Label Text="Note (Optional):" FontAttributes="Bold" Grid.Column="0"
+                                   VerticalTextAlignment="Center"/>
+
+                                <Border Style="{StaticResource BorderedEntryStyle}" Grid.Column="1" 
+                                    BackgroundColor="White" HorizontalOptions="Fill" Margin="20,0,0,0">
+                                    <Entry Text="{Binding GetExpenseNote}" HorizontalTextAlignment="Center"
+                                       MaxLength="80" ReturnCommand="{Binding SaveExpenseCommand}"
+                                       TextColor="Black" FontAttributes="Bold"/>
+                                </Border>
+                            </Grid>
+                        </Grid>
+
+                        <HorizontalStackLayout HorizontalOptions="Center"
+                        Grid.Column="0"  Grid.Row="1" Grid.ColumnSpan="2">
+
+                            <ImageButton Source="{Binding Cancel_}"
+                         Command="{Binding CancelFormCommand}"
+                         Margin="20"
+                         WidthRequest="50" HeightRequest="50"
+                         CornerRadius="20" 
+                         BackgroundColor="White"
+                         HorizontalOptions="Center" />
+
+                            <!--Row 4 Save Button-->
+                            <ImageButton Source="{Binding SaveImage}"
+                         Command="{Binding SaveExpenseCommand}"
+                         Margin="20"
+                         WidthRequest="50" HeightRequest="50"
+                         CornerRadius="20" 
+                         BackgroundColor="White"
+                         HorizontalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                    </Grid>
+
+
+                </Grid>
+            </VerticalStackLayout>
+            <ActivityIndicator 
+            Grid.Row="1" Color="White" 
+         WidthRequest="100"
+     IsRunning="{Binding IsBusy}"
+     IsVisible="{Binding IsBusy}"
+     VerticalOptions="Center"
+     HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

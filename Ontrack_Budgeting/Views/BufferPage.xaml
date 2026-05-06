@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OnTrack_Budgeting.Views.BufferPage"
+             xmlns:vm="clr-namespace:OnTrack_Budgeting.ViewModels"
+             x:DataType="vm:BufferVm"
+             Title="BufferPage">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+    
+    <VerticalStackLayout>
+
+
+
+        <ActivityIndicator 
+                        Grid.Row="1" Color="White" 
+                     WidthRequest="100"
+                 IsRunning="{Binding IsBusy}"
+                 IsVisible="{Binding IsBusy}"
+                 VerticalOptions="Center"
+                 HorizontalOptions="Center" />
+    </VerticalStackLayout>
+</ContentPage>
